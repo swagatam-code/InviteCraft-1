@@ -1,39 +1,6 @@
-name: Build Android APK
+- name: Extract Project
+  run: |
+    mkdir project
+    unzip -q invitation-card-maker.zip -d project
 
-on:
-  workflow_dispatch:
-  push:
-    paths:
-      - 'invitation-card-maker.zip'
-      - '.github/workflows/android.yml'
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Extract Project
-        run: |
-          mkdir project
-          unzip -q invitation-card-maker.zip -d project
-
-      - name: Build APK
-        working-directory: project
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Invitation-Maker-APK
-          path: project/app/build/outputs/apk/debug/*.apk
+- name: Build APK
